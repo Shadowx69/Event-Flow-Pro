@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EventFlow Pro - Get Your Event QR</title>
+  <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <header class="navbar glass-panel">
+    <div class="container nav-inner">
+      <div class="brand">EventFlow Pro</div>
+      <nav>
+        <a href="/admin.html" class="btn">Admin Login</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero fade-in-up">
+      <h1>Get Your Event QR</h1>
+      <p>Choose an event, enter your details, and generate your personal QR for check-in.</p>
+    </section>
+
+    <section id="selfqr" class="glass-panel fade-in-up">
+      <div class="section-header">
+        <h2>Self Registration</h2>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+        <div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px">
+            <select id="categoryFilter" title="Filter by Category"></select>
+            <select id="eventSelect" title="Select Event"></select>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+            <input id="name" placeholder="Full name" />
+            <input id="email" placeholder="Email" type="email" />
+            <input id="phone" placeholder="Phone (optional)" />
+            <input id="company" placeholder="Company (optional)" />
+          </div>
+          <div style="display:flex;gap:10px;margin-top:10px;align-items:center">
+            <label class="badge"><input type="radio" name="fmt" value="png" checked /> PNG</label>
+            <label class="badge"><input type="radio" name="fmt" value="svg" /> SVG</label>
+            <button id="selfGenBtn" class="btn">Generate My QR</button>
+          </div>
+        </div>
+        <div>
+          <div id="qrOutput" class="qr-output"></div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="muted fade-in-up" style="margin-top:20px">
+      <p>© <span id="year"></span> EventFlow Pro</p>
+    </footer>
+  </main>
+
+  <div id="toast" class="toast"></div>
+  <div id="spinner" class="spinner-backdrop hidden"><div class="spinner"></div></div>
+
+  <script src="/js/app.js"></script>
+</body>
+</html>

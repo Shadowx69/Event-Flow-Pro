@@ -1,0 +1,5 @@
+QRCoder - QR generation
+jsQR - JavaScript QR decoding
+SignalR - Real-time communication
+Entity Framework Core - Database ORM
+CsvHelper - CSV import/export

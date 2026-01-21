@@ -1,0 +1,10 @@
+global using Microsoft.EntityFrameworkCore;
+global using Microsoft.AspNetCore.Authentication.JwtBearer;
+global using Microsoft.AspNetCore.Authorization;
+global using Microsoft.AspNetCore.Mvc;
+global using Microsoft.AspNetCore.SignalR;
+global using System.Text;
+// App namespaces
+global using EventFlowPro.Api.Data;
+global using EventFlowPro.Api.Services;
+global using EventFlowPro.Api.Hubs;

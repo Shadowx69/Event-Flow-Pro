@@ -1,0 +1,193 @@
+📋 Complete API Endpoints List - EventFlowPro
+🔐 Authentication APIs
+POST /api/auth/login
+Purpose: Admin login and JWT token generation
+Access: Public (AllowAnonymous)
+Body: { "email": "admin@eventflow.pro", "password": "admin123" }
+Controller: AuthController.cs
+
+
+📅 Event Management APIs
+GET /api/events
+Purpose: Retrieve all events with optional category filter
+Access: Authenticated (requires JWT)
+Query Params: ?categoryId={id} (optional)
+Returns: List of events
+GET /api/events/{id}
+Purpose: Get single event details
+Access: Authenticated
+Returns: Event object
+POST /api/events
+Purpose: Create new event
+Access: Authenticated
+Body: { "title", "description", "date", "location", "categoryId", "isActive" }
+Returns: Created event
+PUT /api/events/{id}
+Purpose: Update existing event
+Access: Authenticated
+Body: Updated event data
+Returns: Updated event
+DELETE /api/events/{id}
+Purpose: Delete event
+Access: Authenticated
+Returns: 204 No Content
+
+
+👥 Attendee Management APIs
+GET /api/attendees
+Purpose: Search/list attendees
+Access: Authenticated
+Query Params: ?q={searchTerm} (optional)
+Returns: List of attendees
+GET /api/attendees/{id}
+Purpose: Get single attendee details
+Access: Authenticated
+Returns: Attendee object
+POST /api/attendees
+Purpose: Create new attendee
+Access: Authenticated
+Body: { "name", "email", "phone", "company" }
+Returns: Created attendee
+PUT /api/attendees/{id}
+Purpose: Update attendee
+Access: Authenticated
+Body: Updated attendee data
+Returns: Updated attendee
+DELETE /api/attendees/{id}
+Purpose: Delete attendee
+Access: Authenticated
+Returns: 204 No Content
+POST /api/attendees/import
+Purpose: Bulk import attendees via CSV
+Access: Authenticated
+Body: FormData with CSV file
+Returns: Import summary
+GET /api/attendees/export
+Purpose: Export all attendees to CSV
+Access: Authenticated
+Returns: CSV file download
+POST /api/attendees/{attendeeId}/checkout
+Purpose: Check-out attendee from event
+Access: Authenticated
+Query Params: ?eventId={id}
+Returns: Success message
+
+
+📝 Registration APIs
+GET /api/registrations
+Purpose: Get all registrations with optional filters
+Access: Authenticated
+Query Params: ?eventId={id}&attendeeId={id} (both optional)
+Returns: List of registrations
+GET /api/registrations/{eventId}/{attendeeId}
+Purpose: Get specific registration
+Access: Authenticated
+Returns: Registration object
+POST /api/registrations
+Purpose: Create new registration (admin registers attendee to event)
+Access: Authenticated
+Body: { "eventId", "attendeeId" }
+Returns: Created registration with QR code value
+DELETE /api/registrations/{eventId}/{attendeeId}
+Purpose: Cancel registration
+Access: Authenticated
+Returns: 204 No Content
+
+
+🎯 QR Code Generation APIs
+GET /api/registrations/{eventId}/{attendeeId}/qr/png
+Purpose: Generate PNG QR code for registration
+Access: Authenticated
+Query Params: ?size={pixels} (default: 10)
+Returns: PNG image file
+GET /api/registrations/{eventId}/{attendeeId}/qr/svg
+Purpose: Generate SVG QR code for registration
+Access: Authenticated
+Returns: SVG image file
+GET /api/registrations/batch/qr/{eventId}
+Purpose: Generate ZIP file with all QR codes for an event
+Access: Authenticated
+Returns: ZIP file download containing all attendee QR codes
+
+
+✅ Check-In APIs
+GET /api/checkins
+Purpose: Get all check-ins with filters
+Access: Authenticated
+Query Params: ?eventId={id}&attendeeId={id} (both optional)
+Returns: List of check-ins
+POST /api/checkins/manual
+Purpose: Manual check-in (admin selects event + attendee)
+Access: Authenticated
+Body: { "eventId", "attendeeId" }
+Returns: Check-in record with attendee/event details
+POST /api/checkins/scan
+Purpose: QR code scan check-in (webcam/upload)
+Access: Authenticated
+Body: { "qrCodeValue": "EFP:REG:5:12:guid..." }
+Returns: Check-in record with attendee/event details
+GET /api/checkins/{id}
+Purpose: Get single check-in details
+Access: Authenticated
+Returns: Check-in object
+
+
+📂 Category APIs
+GET /api/categories
+Purpose: Get all event categories
+Access: Authenticated
+Returns: List of categories (Conference, Workshop, Seminar, etc.)
+GET /api/categories/{id}
+Purpose: Get single category
+Access: Authenticated
+Returns: Category object
+POST /api/categories
+Purpose: Create new category
+Access: Authenticated
+Body: { "name": "Category Name" }
+Returns: Created category
+PUT /api/categories/{id}
+Purpose: Update category
+Access: Authenticated
+Body: Updated category data
+Returns: Updated category
+DELETE /api/categories/{id}
+Purpose: Delete category
+Access: Authenticated
+Returns: 204 No Content
+
+
+🌐 Public Self-Registration APIs
+GET /api/public/events
+Purpose: Get active events for public registration
+Access: Public (no authentication)
+Returns: List of active events
+POST /api/public/self-register
+Purpose: Public self-registration endpoint
+Access: Public (no authentication)
+Body:
+    {
+      "eventId": 5,
+      "name": "John Doe",
+      "email": "john@example.com",
+      "phone": "+1234567890",
+      "company": "Acme Corp",
+      "format": "png"
+    }
+    
+Returns: QR code file (PNG or SVG) as direct download
+
+
+📊 Dashboard & Stats APIs
+GET /api/stats/dashboard
+Purpose: Get dashboard statistics
+Access: Authenticated
+Returns:
+    {
+      "totalEvents": 10,
+      "totalAttendees": 150,
+      "totalCheckIns": 85,
+      "eventsByCategory": [...],
+      "topCategory": "Conference"
+    }
+    

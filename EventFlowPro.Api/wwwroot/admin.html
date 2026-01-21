@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EventFlow Pro - Admin</title>
+  <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <header class="navbar glass-panel">
+    <div class="container nav-inner">
+      <div class="brand">EventFlow Pro – Admin</div>
+      <nav>
+        <a href="/">Public</a>
+        <button id="logoutBtn" class="btn-outline">Logout</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="loginPanel" class="glass-panel" style="max-width:520px;margin:40px auto;">
+      <h2>Admin Login</h2>
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <input id="email" type="email" placeholder="Email" value="admin@eventflow.pro" />
+        <input id="password" type="password" placeholder="Password" value="admin123" />
+        <button id="loginBtn" class="btn">Login</button>
+      </div>
+    </section>
+
+    <section id="adminPanel" class="fade-in-up" style="display:none">
+      <div class="kpis">
+        <div class="kpi glass-panel"><div class="label">Total Events</div><div id="kpiEvents" class="value">0</div></div>
+        <div class="kpi glass-panel"><div class="label">Total Attendees</div><div id="kpiAttendees" class="value">0</div></div>
+        <div class="kpi glass-panel"><div class="label">Total Check-ins</div><div id="kpiCheckIns" class="value">0</div></div>
+        <div class="kpi glass-panel"><div class="label">Top Category</div><div id="kpiTopCat" class="value">-</div></div>
+      </div>
+
+      <div class="grid-2" style="margin-top:16px">
+        <div class="glass-panel">
+          <h3>Quick Actions</h3>
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <button class="btn" id="goEvents">Manage Events</button>
+            <button class="btn" id="goAttendees">Manage Attendees</button>
+            <button class="btn" id="goCheckIns">Manual Check-In</button>
+            <button class="btn" id="goScanner">Scan QR</button>
+            <button class="btn" id="goCheckedIn">Checked-in Board</button>
+            <button class="btn-outline" id="goCategories">Categories</button>
+          </div>
+        </div>
+        <div class="glass-panel">
+          <h3>Recent Activity</h3>
+          <ul id="activity" style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px"></ul>
+        </div>
+      </div>
+
+      <section id="eventsSec" class="glass-panel" style="margin-top:16px">
+        <div class="section-header"><h3>Events</h3></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+          <div>
+            <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:10px">
+              <input id="evTitle" placeholder="Title"/>
+              <input id="evDate" type="datetime-local"/>
+              <input id="evLocation" placeholder="Location"/>
+              <select id="evCategory"></select>
+              <input id="evDesc" placeholder="Description"/>
+              <label style="display:flex;align-items:center;gap:8px"><input id="evActive" type="checkbox" checked /> Active</label>
+            </div>
+            <button id="createEvent" class="btn" style="margin-top:10px">Create Event</button>
+          </div>
+          <div>
+            <div id="eventsAdminList" class="cards"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="attendeesSec" class="glass-panel" style="margin-top:16px">
+        <div class="section-header"><h3>Attendees</h3></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+          <div>
+            <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:10px">
+              <input id="atName" placeholder="Name"/>
+              <input id="atEmail" placeholder="Email"/>
+              <input id="atPhone" placeholder="Phone"/>
+              <input id="atCompany" placeholder="Company"/>
+            </div>
+            <button id="createAttendee" class="btn" style="margin-top:10px">Add Attendee</button>
+            <div style="margin-top:10px">
+              <input type="file" id="csvFile" accept=".csv" />
+              <button id="importCsv" class="btn-outline">Import CSV</button>
+              <a id="exportCsv" class="btn" href="#">Export CSV</a>
+            </div>
+          </div>
+          <div>
+            <div style="display:flex;gap:8px"><input id="atSearch" placeholder="Search"/><button id="searchAttendees" class="btn-outline">Search</button></div>
+            <table class="table" style="margin-top:10px"><thead><tr><th>Name</th><th>Email</th><th></th></tr></thead><tbody id="attTable"></tbody></table>
+          </div>
+        </div>
+      </section>
+
+      <section id="checkinsSec" class="glass-panel" style="margin-top:16px">
+        <div class="section-header"><h3>Manual Check-In</h3></div>
+        <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:10px">
+          <select id="ciEvent"></select>
+          <select id="ciAttendee"></select>
+        </div>
+        <button id="doCheckIn" class="btn" style="margin-top:10px">Check In</button>
+      </section>
+
+      <section id="categoriesSec" class="glass-panel" style="margin-top:16px">
+        <div class="section-header"><h3>Categories</h3></div>
+        <div style="display:flex;gap:8px">
+          <input id="catName" placeholder="Category name"/>
+          <button id="addCat" class="btn">Add</button>
+        </div>
+        <ul id="catList" style="list-style:none;padding:0;margin-top:10px;display:flex;gap:8px;flex-wrap:wrap"></ul>
+      </section>
+
+      <section id="scannerSec" class="glass-panel" style="margin-top:16px">
+        <div class="section-header"><h3>QR Check-In (Admin)</h3></div>
+        <div class="scanner-grid">
+          <video id="adminVideo" playsinline></video>
+          <canvas id="adminCanvas" class="hidden"></canvas>
+          <div class="scanner-controls" style="display:flex;flex-direction:column;gap:10px">
+            <div style="display:flex;gap:10px;flex-wrap:wrap">
+              <button id="startAdminScan" class="btn">Start Camera</button>
+              <button id="stopAdminScan" class="btn-outline">Stop</button>
+            </div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+              <input type="file" id="qrImage" accept="image/*" />
+              <button id="scanImageBtn" class="btn">Scan Image</button>
+            </div>
+            <div id="adminScanResult" class="muted"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="checkinsByEventSec" class="glass-panel" style="margin-top:16px">
+        <div class="section-header"><h3>Checked-in by Event</h3></div>
+        <div id="checkedInList" class="cards"></div>
+      </section>
+
+    </section>
+  </main>
+
+  <div id="toast" class="toast"></div>
+  <div id="spinner" class="spinner-backdrop hidden"><div class="spinner"></div></div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/microsoft-signalr/6.0.1/signalr.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
+  <script src="/js/admin.js"></script>
+</body>
+</html>
